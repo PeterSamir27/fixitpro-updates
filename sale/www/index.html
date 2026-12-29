@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" spellcheck="false"><head><script>document.addEventListener("focusin",function(e){var t=e.target;if(t&&t.setAttribute){t.setAttribute("spellcheck","false");try{t.spellcheck=false}catch(x){}}},true);</script><script>
-window.FXUPD_ON=1;window.FXVER='2.4.35';window.FXFEED='https://fixitpro-cashier-win7-8.surge.sh/update/';try{var _t=localStorage.getItem("fx_theme");if(_t)document.documentElement.classList.add("th-"+_t)}catch(e){}</script><script>
+window.FXUPD_ON=1;window.FXVER='2.4.36';window.FXFEED='https://fixitpro-cashier-win7-8.surge.sh/update/';try{var _t=localStorage.getItem("fx_theme");if(_t)document.documentElement.classList.add("th-"+_t)}catch(e){}</script><script>
 window.FXBUILD='2026-12-07';
 window.fxLog=function(s){try{console.log('[fx] '+s)}catch(x){}};
 window.fxShowErr=function(e,where){if(window.__FXID_BLOCK)return;try{var m=(e&&(e.stack||e.message))||String(e);m=String(m).split('\n').slice(0,5).join(' | ');
@@ -919,9 +919,9 @@ function fxFront(k,label){var h='<svg viewBox="0 0 660 356" style="display:block
  var cup=function(x){return fxMk(FXICO_CUP,x,188,106,'8 2 50 50')},fk=function(x){return fxMk(FXICO_PLATE,x,192,98)};
  if(k==='cafe')h+=cup(190.5);else if(k==='rest')h+=fk(194.5);else if(k==='both')h+=fk(131)+cup(250);
  return h+'</svg>'}
-function fxPick(attr,val,on,inner,label){return'<button type="button" data-'+attr+'="'+val+'" aria-label="'+label+'" aria-pressed="'+on+'" style="flex:1;min-width:0;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;border:1px solid '+(on?'var(--red)':'#333')+';background:'+(on?'var(--red)':'#1b1b1b')+';color:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:8px 6px;line-height:1.3">'+inner+'</button>'}
-function fxIcoH(){var t=fxTblIco(),E=fxOrdEN(),ic=function(s){return s.replace('class="psic"','style="display:block;width:52px;height:48px"')};return [['',E?'Follow shop type':'حسب نوع المحل','<span style="display:block;width:86px;height:48px">'+fxFront('mini').replace('height:auto','height:48px')+'</span>'],['cup',E?'Coffee cup':'كوب قهوة',ic(FXICO_CUP)],['plate',E?'Restaurant':'مطعم',ic(FXICO_PLATE)]].map(function(x){return fxPick('ic',x[0],t===x[0],x[2]+'<span>'+x[1]+'</span>',x[1])}).join('')}
-function fxCtH(){var t=fxCafeType(),E=fxOrdEN();return [['cafe',E?'Coffee shop':'كوفي شوب'],['rest',E?'Restaurant':'مطعم'],['both',E?'Coffee shop & restaurant':'كوفي شوب ومطعم']].map(function(x){return fxPick('ct',x[0],t===x[0],fxFront(x[0],x[1]),x[1])}).join('')}
+function fxPickBtn(attr,val,on,inner,label){return'<button type="button" data-'+attr+'="'+val+'" aria-label="'+label+'" aria-pressed="'+on+'" style="flex:1;min-width:0;height:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;border:1px solid '+(on?'var(--red)':'#333')+';background:'+(on?'var(--red)':'#1b1b1b')+';color:#fff;font-family:inherit;font-size:13px;font-weight:700;padding:8px 6px;line-height:1.3">'+inner+'</button>'}
+function fxIcoH(){var t=fxTblIco(),E=fxOrdEN(),ic=function(s){return s.replace('class="psic"','style="display:block;width:52px;height:48px"')};return [['',E?'Follow shop type':'حسب نوع المحل','<span style="display:block;width:86px;height:48px">'+fxFront('mini').replace('height:auto','height:48px')+'</span>'],['cup',E?'Coffee cup':'كوب قهوة',ic(FXICO_CUP)],['plate',E?'Restaurant':'مطعم',ic(FXICO_PLATE)]].map(function(x){return fxPickBtn('ic',x[0],t===x[0],x[2]+'<span>'+x[1]+'</span>',x[1])}).join('')}
+function fxCtH(){var t=fxCafeType(),E=fxOrdEN();return [['cafe',E?'Coffee shop':'كوفي شوب'],['rest',E?'Restaurant':'مطعم'],['both',E?'Coffee shop & restaurant':'كوفي شوب ومطعم']].map(function(x){return fxPickBtn('ct',x[0],t===x[0],fxFront(x[0],x[1]),x[1])}).join('')}
 function fxPSD(){D.ps=D.ps||{};var p=D.ps;if(!p.tables){p.tables=[];for(var i=1;i<=8;i++)p.tables.push({id:'t'+i,n:i})}
  p.rate=p.rate||{single:30,multi:45,cyber:15};p.sess=p.sess||{};p.log=p.log||[];p.addons=p.addons||[];p.menu.forEach(function(m){if(!m.bi&&FXBIN[m.name])m.bi=1});p.addons.forEach(function(a){if(!a.bi&&FXBIA[a.n])a.bi=1});
  if(!p.menu){p.menu=[];[['اندومي','food',15],['ساندوتش جبنة','food',20],['شاي','hot',10],['قهوة','hot',15],['نسكافيه','hot',20],['بيبسي','cold',15],['مياه','cold',5],['عصير','cold',18]].forEach(function(x){p.menu.push({id:uid(),name:x[0],cat:x[1],price:x[2],bi:1})})}return p}
@@ -1076,7 +1076,7 @@ function mPsx(el){var P=fxPSD(),m=fxMode(),cy=m==='cyber',cf=m==='cafe';
  $('px_sv').onclick=function(){var n=Math.max(1,Math.min(300,parseInt($('px_n').value)||8));while(P.tables.length<n)P.tables.push({id:'t'+(P.tables.length+1)+'_'+uid().slice(0,3),n:P.tables.length+1});while(P.tables.length>n&&!P.sess[P.tables[P.tables.length-1].id])P.tables.pop();
   if($('px_s'))P.rate.single=parseFloat($('px_s').value)||0;if($('px_m'))P.rate.multi=parseFloat($('px_m').value)||0;if($('px_c'))P.rate.cyber=parseFloat($('px_c').value)||0;
   save();toast('تم الحفظ')};
- var edit=function(i){var m=i>=0?P.menu[i]:{name:'',cat:(fxCats()[0]||{}).id||'',price:0};M('<h3>'+(i>=0?'تعديل صنف':'صنف جديد')+'</h3><div class="f"><div><label class="l">الاسم</label><input id="pm_n" value="'+esc(m.name)+'"></div><div><label class="l">القسم</label><select id="pm_c">'+fxCats().map(function(c){return'<option value="'+c.id+'">'+esc(c.n)+'</option>'}).join('')+'</select></div><div><label class="l">السعر</label><input id="pm_p" type="number" value="'+m.price+'"></div></div><div class="mf"><button class="ok" id="pm_ok">حفظ</button><button id="pm_c2">إلغاء</button></div>');$('pm_c').value=m.cat;$('pm_c2').onclick=MC;
+ var edit=function(i){var m=i>=0?P.menu[i]:{name:'',cat:(fxCats()[0]||{}).id||'',price:0};M('<h3>'+(i>=0?'تعديل صنف':'صنف جديد')+'</h3><div class="f"><div><label class="l">الاسم</label><input id="pm_n" value="'+esc(m.name)+'"></div><div><label class="l">القسم</label><select id="pm_c">'+fxCats().map(function(c){return'<option value="'+c.id+'">'+esc(c.n)+'</option>'}).join('')+'</select></div><div><label class="l">السعر</label><input id="pm_p" type="number" value="'+m.price+'"></div></div></div><div class="mf"><button class="ok" id="pm_ok">حفظ</button><button id="pm_c2">إلغاء</button></div>');$('pm_c').value=m.cat;$('pm_c2').onclick=MC;
   $('pm_ok').onclick=function(){var n=$('pm_n').value.trim();if(!n){toast('اكتب الاسم');return}var o=i>=0?m:{id:uid()};o.name=n;o.cat=$('pm_c').value;o.price=parseFloat($('pm_p').value)||0;if(i<0)P.menu.push(o);save();MC();fill()}};
  var aedit=function(i){var a=i>=0?P.addons[i]:{n:'',pr:0};M('<h3>'+(i>=0?'تعديل إضافة':'إضافة مدفوعة جديدة')+'</h3><div class="f"><div><label class="l">الاسم</label><input id="pa_n" value="'+esc(a.n)+'"></div><div><label class="l">السعر</label><input id="pa_p" type="number" value="'+(+a.pr||0)+'"></div></div><div class="mf"><button class="ok" id="pa_ok">حفظ</button><button id="pa_c">إلغاء</button></div>');$('pa_c').onclick=MC;
   $('pa_ok').onclick=function(){var n=$('pa_n').value.trim();if(!n){toast('اكتب الاسم');return}var o=i>=0?a:{id:uid(),n:''};o.n=n;o.pr=parseFloat($('pa_p').value)||0;if(i<0)P.addons.push(o);save();MC();afill()}};
@@ -1226,8 +1226,8 @@ function fxKitPanel(){var K=fxKtCfg();var h='<div class="pnl" data-fxg="kit" sty
  h+='<p style="color:#999;margin:0 0 8px">'+esc(fxL('أول ما تاخد الطلب، كل طابعة هنا بتطلّع ورقة فيها رقم الترابيزة والطلبات بس، من غير أسعار. فاتورة الكاشير بتطلع زي ما هي.','As soon as you take an order, each printer here prints only the table number and the items, with no prices. The cashier bill prints as usual.'))+'</p>';
  h+=sw('kt_on',fxL('تفعيل طابعات الطلبات','Enable order printers'),!!K.on);
  h+='<div id="kt_lst"></div><div class="bar" style="margin-top:8px"><button class="btn" type="button" id="kt_add">'+esc(fxL('إضافة طابعة','Add printer'))+'</button><button class="btn" type="button" id="kt_rf">'+esc(fxL('↻ تحديث الطابعات','↻ Refresh printers'))+'</button></div></div>';
- return h}
-function fxKitInit(){var K=fxKtCfg();
+ h=h.replace(/<\/div>$/,'')+fxKdsSec()+'</div>';return h}
+function fxKitInit(){var K=fxKtCfg();fxKdsInit();
  var on=$('kt_on');if(on)on.onchange=function(){K.on=this.checked;save();toast(K.on?fxL('تم تفعيل النسخ الإضافية','Extra copies enabled'):fxL('تم إيقاف النسخ الإضافية','Extra copies off'))};
  var add=$('kt_add');if(add)add.onclick=function(){K.prs.push({id:uid(),name:fxKtName()+' '+(K.prs.length+1),printer:'',on:true});save();fxKtPaint()};
  var rf=$('kt_rf');if(rf)rf.onclick=function(){if(!(window.FXDESK&&FXDESK.devices)){toast(fxL('قائمة الطابعات محتاجة النسخة الجديدة','The printer list needs the desktop version'));return}FXDESK.devices().then(function(d){try{FXDVL.printers=d.printers||[];FXDVL.usb=d.usb||[];FXDVL.ok=true;FXDVL.t=Date.now()}catch(e){}fxKtPaint();toast(fxL('اتحدثت قائمة الطابعات','Printer list refreshed'))}).catch(function(){toast(fxL('مش قادر أجيب الطابعات','Could not read the printers'))})};
@@ -1242,18 +1242,18 @@ function fxKitInit(){var K=fxKtCfg();
 var FXKTQ=Promise.resolve();
 function fxKtPrs(){var K=fxKtCfg();return K.on?(K.prs||[]).filter(function(p){return p.on!==false&&p.printer}):[]}
 function fxKtFor(p,items){var c=(fxIsCafe()&&p.cats)||[];if(!c.length)return items;return items.filter(function(x){return !x.cat||c.indexOf(x.cat)>=0})}
-function fxKtSend(doc,items,wait){var prs=fxKtPrs();if(!prs.length||!items.length)return;
+function fxKtSend(doc,items,wait,reprint){if(!reprint)fxKdsAdd(doc,items);var prs=fxKtPrs();if(!prs.length||!items.length)return;
  prs.forEach(function(p){var L=fxKtFor(p,items);if(!L.length)return;FXKTQ=FXKTQ.then(function(){return new Promise(function(r){setTimeout(r,wait||150)})}).then(function(){return fxKtOne(doc,p,L)}).catch(function(){})})}
-function fxKtPrint(doc,lines){try{if(!fxKtPrs().length)return;
+function fxKtPrint(doc,lines){try{if(!fxKtPrs().length&&!fxKdsOn())return;
  var snap=(lines||[]).map(function(l){var it=l.it||{},o=l.o||{};var pr=(D.products||[]).filter(function(x){return x.id===it.pid})[0]||{};var ad=(pr.addons||[]);var adds=(o.adds||[]).map(function(a){var f=ad.filter(function(x){return x.id===a.id})[0];return f?f.n:''}).filter(Boolean);
-  return{name:it.name,qty:it.qty,cmt:it.cmt||'',adds:adds}});
+  return{name:it.name,qty:it.qty,cmt:it.cmt||'',adds:adds,img:pr.photo||''}});
  fxKtSend(doc,snap,800)}catch(e){}}
 /* table and take-away orders: send only what changed since the last ticket */
-function fxKtLines(s){var m={},menu=fxPSD().menu||[];(s.orders||[]).forEach(function(o){var adds=(o.adds||[]).map(function(a){return a.n}),k=o.name+'|'+adds.join('+');if(!m[k]){var it=menu.filter(function(x){return x.id===o.id})[0];m[k]={name:o.name,adds:adds,cat:it?it.cat:'',qty:0}}m[k].qty+=+o.q||1});return m}
-function fxKtOrder(s,tbl,all){try{if(!s||!fxKtPrs().length)return 0;var now=fxKtLines(s),old=all?{}:(s.ktSent||{}),out=[];
- Object.keys(now).forEach(function(k){var n=now[k],d=n.qty-((old[k]&&old[k].qty)||0);if(d>0)out.push({name:n.name,adds:n.adds,cat:n.cat,qty:d})});
+function fxKtLines(s){var m={},menu=fxPSD().menu||[];(s.orders||[]).forEach(function(o){var adds=(o.adds||[]).map(function(a){return a.n}),k=o.name+'|'+adds.join('+');if(!m[k]){var it=menu.filter(function(x){return x.id===o.id})[0];m[k]={name:o.name,adds:adds,cat:it?it.cat:'',img:it&&it.photo||'',qty:0}}m[k].qty+=+o.q||1});return m}
+function fxKtOrder(s,tbl,all){try{if(!s||(!fxKtPrs().length&&!fxKdsOn()))return 0;var now=fxKtLines(s),old=all?{}:(s.ktSent||{}),out=[];
+ Object.keys(now).forEach(function(k){var n=now[k],d=n.qty-((old[k]&&old[k].qty)||0);if(d>0)out.push({name:n.name,adds:n.adds,cat:n.cat,img:n.img,qty:d})});
  Object.keys(old).forEach(function(k){var o=old[k],d=o.qty-((now[k]&&now[k].qty)||0);if(d>0)out.push({name:o.name,adds:o.adds,cat:o.cat,qty:d,cancel:1})});
- if(!out.length)return 0;s.ktSent=now;save();fxKtSend({tbl:tbl},out);return out.length}catch(e){return 0}}
+ if(!out.length)return 0;s.ktSent=now;save();fxKtSend({tbl:tbl},out,0,all);return out.length}catch(e){return 0}}
 function fxKtTbl(tid){var t=find(fxPSD().tables,tid);return t?String(t.nm||t.n):''}
 function fxKtHtml(doc,p,items){var rd=fxL('rtl','ltr'),al=fxL('right','left'),pl=fxL('padding-right','padding-left');var h='<div data-fxnt style="font-family:Arial,\'Segoe UI\',sans-serif;color:#000;direction:'+rd+';text-align:'+al+';width:80mm;box-sizing:border-box;padding:2mm">';
  var tb=String(doc.tbl||doc.table||''),tk=(tb===fxL('تيك أواي','Take away'));
@@ -1300,6 +1300,79 @@ function fxLockNow(){if(FXLKB)return;
 (function(){var hd=document.querySelector('#pos .hd');if(!hd||document.getElementById('hdlock'))return;var b=document.createElement('button');b.type='button';b.id='hdlock';b.setAttribute('data-fxnt','1');
  var paint=function(){var en=false;try{en=FXLG==='en'}catch(e){}var t=en?'Lock':'قفل';if(b.dataset.t!==t){b.dataset.t=t;b.title=t;b.innerHTML=fxPad()+'<span>'+t+'</span>'}};
  b.onclick=function(e){e.stopPropagation();fxLockNow()};var lg=hd.querySelector('img.hl');hd.insertBefore(b,lg?lg.nextSibling:hd.firstChild);paint();setInterval(paint,800)})();
+/* ---- kitchen screens ---- */
+function fxKdsCfg(){var s=D.settings;var k=s.kds=s.kds||{};if(!(k.scr instanceof Array))k.scr=[];k.y=+k.y||10;k.r=+k.r||20;k.max=+k.max||60;k.order=k.order||'new';return k}
+function fxKdsSt(){var s=D.kds=D.kds||{};if(!(s.list instanceof Array))s.list=[];var d=new Date().toDateString();if(s.day!==d){s.day=d;s.no=0}return s}
+function fxKdsScr(){var k=fxKdsCfg();return k.on?k.scr.filter(function(x){return x.on!==false&&x.disp}):[]}
+function fxKdsOn(){return !!(window.FXKDSD&&fxKdsScr().length)}
+function fxKdsItems(sc,o){var c=(fxIsCafe()&&sc.cats)||[];return c.length?o.items.filter(function(x){return !x.cat||c.indexOf(x.cat)>=0}):o.items}
+function fxKdsRel(o){return fxKdsScr().filter(function(sc){return fxKdsItems(sc,o).length})}
+function fxKdsAdd(doc,items){try{if(!fxKdsOn()||!items||!items.length)return;var st=fxKdsSt();
+ var tb=String((doc&&(doc.tbl||doc.table))||''),tk=(tb===fxL('تيك أواي','Take away'));
+ var label=!tb?'':tk?tb:fxL('ترابيزة ','Table ')+tb;
+ var mk=function(x){return{name:x.name,adds:(x.adds||[]).slice(),qty:x.qty,cat:x.cat||'',cmt:x.cmt||'',img:x.img||'',cancel:x.cancel?1:0}};
+ var add=items.filter(function(x){return !x.cancel}).map(mk),del=items.filter(function(x){return x.cancel}).map(mk);
+ if(del.length){var last=st.list.filter(function(o){return o.tbl===label&&!Object.keys(o.done).length}).pop();if(last)last.items=last.items.concat(del);else add=add.concat(del)}
+ if(add.length){st.no++;st.list.push({id:uid(),no:st.no,tbl:label,at:Date.now(),items:add,done:{}});if(st.list.length>60)st.list.shift()}
+ save();fxKdsPush()}catch(e){}}
+function fxKdsOpenFor(sc){return fxKdsSt().list.filter(function(o){return !o.done[sc.id]&&fxKdsItems(sc,o).length}).sort(function(a,b){return a.at-b.at})}
+var FXKDSSEL={},FXKDSUNDO=[];
+function fxKdsPush(){try{if(!window.FXKDSD)return;var k=fxKdsCfg(),st=fxKdsSt();
+ var screens=fxKdsScr().map(function(sc){var op=fxKdsOpenFor(sc);if(!op.some(function(o){return o.id===FXKDSSEL[sc.id]}))FXKDSSEL[sc.id]=op[0]?op[0].id:'';
+  return{id:sc.id,name:sc.name,sel:FXKDSSEL[sc.id],orders:st.list.filter(function(o){return fxKdsItems(sc,o).length&&(!o.done[sc.id]||Date.now()-o.done[sc.id]<20000)}).map(function(o){return{id:o.id,no:o.no,tbl:o.tbl,at:o.at,ok:!!o.done[sc.id],items:fxKdsItems(sc,o)}})}});
+ FXKDSD.push({lang:fxL('ar','en'),y:k.y,r:k.r,order:k.order,screens:screens});fxKdsBtn()}catch(e){}}
+function fxKdsDone(id,sc){var o=fxKdsSt().list.filter(function(x){return x.id===id})[0];if(!o)return;var ids=(sc?[sc]:fxKdsRel(o)).map(function(s){return s.id}).filter(function(s){return !o.done[s]});if(!ids.length)return;
+ ids.forEach(function(s){o.done[s]=Date.now()});FXKDSUNDO.push({id:id,ids:ids});if(FXKDSUNDO.length>20)FXKDSUNDO.shift();save();fxKdsPush();setTimeout(fxKdsPrune,21000)}
+function fxKdsUndo(sid){for(var i=FXKDSUNDO.length-1;i>=0;i--){var u=FXKDSUNDO[i];if(sid&&u.ids.indexOf(sid)<0)continue;var o=fxKdsSt().list.filter(function(x){return x.id===u.id})[0];FXKDSUNDO.splice(i,1);if(!o)continue;(sid?[sid]:u.ids).forEach(function(s){delete o.done[s]});save();fxKdsPush();return true}return false}
+/* finished orders leave after 20s (undo can bring them back), forgotten ones after k.max minutes */
+function fxKdsPrune(){try{if(!D||!D.kds)return;var k=fxKdsCfg(),st=fxKdsSt(),n=st.list.length,now=Date.now();
+ st.list=st.list.filter(function(o){if(now-o.at>k.max*60000)return false;var rel=fxKdsRel(o);if(!rel.length)return true;return !rel.every(function(s){return o.done[s.id]&&now-o.done[s.id]>120000})});
+ if(st.list.length!==n)save();fxKdsPush()}catch(e){}}
+function fxKdsKey(idx,act){var sc=fxKdsScr()[idx];if(!sc)return;var op=fxKdsOpenFor(sc);
+ if(act==='undo'){fxKdsUndo(sc.id);return}
+ if(!op.length)return;var i=op.map(function(o){return o.id}).indexOf(FXKDSSEL[sc.id]);if(i<0)i=0;
+ if(act==='done'){var id=op[i].id;FXKDSSEL[sc.id]='';fxKdsDone(id,sc);return}
+ FXKDSSEL[sc.id]=op[(i+(act==='next'?1:op.length-1))%op.length].id;fxKdsPush()}
+function fxKdsApply(quiet){if(!window.FXKDSD)return;FXKDSD.apply(fxKdsScr().map(function(s){return{id:s.id,name:s.name,disp:+s.disp}})).then(function(r){fxKdsPush();if(quiet)return;var v=Object.keys(r||{}).map(function(k){return r[k]});
+ if(v.indexOf('cashier')>=0)toast(fxL('دي شاشة الكاشير نفسها. وصّل شاشة تانية واختارها.','That is the cashier screen. Connect a second screen and choose it.'));
+ else if(v.indexOf('missing')>=0)toast(fxL('الشاشة المختارة مش متوصلة','The chosen screen is not connected'))})}
+/* header button for the cashier: what is still in the kitchen */
+function fxKdsBtn(){var hd=document.querySelector('#pos .hd');if(!hd)return;var b=$('hdkds');
+ if(!fxKdsOn()){if(b)b.remove();return}
+ if(!b){b=document.createElement('button');b.id='hdkds';b.type='button';b.setAttribute('data-fxnt','');var after=$('hdlock')||hd.firstElementChild;hd.insertBefore(b,after?after.nextSibling:null);b.onclick=fxKdsList}
+ var n=fxKdsSt().list.filter(function(o){return fxKdsRel(o).some(function(s){return !o.done[s.id]})}).length;var t=fxL('المطبخ','Kitchen')+' ('+n+')';if(b.textContent!==t)b.textContent=t}
+function fxKdsList(){var op=fxKdsSt().list.filter(function(o){return fxKdsRel(o).some(function(s){return !o.done[s.id]})}).sort(function(a,b){return a.at-b.at});
+ M('<h3>'+esc(fxL('طلبات المطبخ','Kitchen orders'))+'</h3><div id="kds_l" data-fxnt style="max-height:55vh;overflow:auto">'+(op.map(function(o){return'<div class="bar" style="justify-content:space-between;gap:10px;border-bottom:1px solid #333;padding:6px 0"><span><b>#'+o.no+'</b> '+esc(o.tbl)+' · '+Math.floor((Date.now()-o.at)/60000)+fxL(' دقيقة',' min')+'<br><small style="color:#999">'+esc(o.items.map(function(i){return(i.cancel?'✖ ':'')+i.qty+'× '+i.name}).join('، '))+'</small></span><button class="btn" type="button" data-done="'+o.id+'">'+esc(fxL('خلص ✓','Done ✓'))+'</button></div>'}).join('')||'<p style="color:#999">'+esc(fxL('مفيش طلبات في المطبخ','Nothing in the kitchen'))+'</p>')+'</div><div class="mf"><button type="button" id="kds_u">'+esc(fxL('↶ رجّع آخر واحد','↶ Undo last'))+'</button><button class="ok" type="button" id="kds_x">'+esc(fxL('تمام','Close'))+'</button></div>','');
+ $('kds_x').onclick=MC;$('kds_u').onclick=function(){if(!fxKdsUndo())toast(fxL('مفيش حاجة ترجع','Nothing to undo'));fxKdsList()};
+ $('kds_l').onclick=function(e){var t=e.target.closest('[data-done]');if(!t)return;fxKdsDone(t.getAttribute('data-done'));fxKdsList()}}
+/* settings, inside the order printers card */
+function fxKdsSec(){var k=fxKdsCfg();var num=function(id,v,ar,en){return'<div><label class="l">'+esc(fxL(ar,en))+'</label><input type="number" min="1" id="'+id+'" value="'+v+'"></div>'};
+ var h='<hr style="border-color:#333;margin:14px 0"><h4>'+esc(fxL('شاشات المطبخ (تلفزيون)','Kitchen screens (TV)'))+'</h4>';
+ if(!window.FXKDSD)return h+'<p style="color:#999">'+esc(fxL('محتاجة تسطيب آخر نسخة من البرنامج (مش تحديث).','Needs the newest installer (an update is not enough).'))+'</p>';
+ h+='<p style="color:#999;margin:0 0 8px">'+esc(fxL('كل طلب بيظهر في مربع على الشاشة اللي تختارها، فول سكرين. مفاتيح الكيباد: الشاشة الأولى F13 خلص، F14 التالي، F15 السابق، F16 رجّع. التانية F17 إلى F20، والتالتة F21 إلى F24.','Each order shows as a card, full screen, on the monitor you choose. Keypad: screen 1 uses F13 done, F14 next, F15 previous, F16 undo. Screen 2 uses F17-F20, screen 3 F21-F24.'))+'</p>';
+ h+=sw('kds_on',fxL('تفعيل شاشات المطبخ','Enable kitchen screens'),!!k.on)+'<div id="kds_lst"></div><div class="bar" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="kds_add">'+esc(fxL('إضافة شاشة','Add screen'))+'</button><button class="btn" type="button" id="kds_id">'+esc(fxL('اعرض أرقام الشاشات','Show screen numbers'))+'</button></div>';
+ h+='<div class="f" style="margin-top:8px">'+num('kds_y',k.y,'أصفر بعد (دقيقة)','Yellow after (min)')+num('kds_r',k.r,'أحمر بعد (دقيقة)','Red after (min)')+num('kds_mx',k.max,'يختفي لوحده بعد (دقيقة)','Remove by itself after (min)')+'<div><label class="l">'+esc(fxL('الترتيب','Order'))+'</label><select id="kds_o"><option value="new"'+(k.order==='new'?' selected':'')+'>'+esc(fxL('الجديد فوق','Newest first'))+'</option><option value="old"'+(k.order==='old'?' selected':'')+'>'+esc(fxL('الأقدم فوق','Oldest first'))+'</option></select></div></div>';
+ return h}
+var FXKDSDS=[];
+function fxKdsPaint(){var e=$('kds_lst');if(!e)return;var k=fxKdsCfg(),cafe=fxIsCafe();
+ e.innerHTML=k.scr.map(function(s,i){var opts='<option value="0">'+esc(fxL('اختار الشاشة','Choose a screen'))+'</option>'+FXKDSDS.map(function(d){return'<option value="'+d.n+'"'+(+s.disp===d.n?' selected':'')+'>'+esc(fxL('شاشة ','Screen ')+d.n+' ('+d.w+'×'+d.h+')'+(d.cashier?fxL(' - الكاشير',' - cashier'):''))+'</option>'}).join('')+(+s.disp>FXKDSDS.length?'<option value="'+s.disp+'" selected>'+esc(fxL('شاشة ','Screen ')+s.disp+fxL(' (مش متوصلة)',' (not connected)'))+'</option>':'');
+  var h='<div style="border:1px solid #333;border-radius:10px;padding:10px;margin-top:8px" data-fxnt><div class="f"><div><label class="l">'+esc(fxL('اسم الشاشة','Screen name'))+'</label><input data-kn="'+i+'" value="'+esc(s.name)+'"></div><div><label class="l">'+esc(fxL('تتعرض على','Show on'))+'</label><select data-kd="'+i+'">'+opts+'</select></div></div>';
+  if(cafe)h+='<div class="bar" style="flex-wrap:wrap;gap:12px;margin-top:6px"><small style="color:#999;width:100%">'+esc(fxL('الأقسام اللي تظهر هنا (لو ماعلّمتش حاجة يظهر الكل)','Sections shown here (none ticked = all)'))+'</small>'+fxCats().map(function(c){return'<label style="display:inline-flex;gap:5px;align-items:center"><input type="checkbox" style="width:auto" data-kc="'+i+'" value="'+esc(c.id)+'"'+((s.cats||[]).indexOf(c.id)>=0?' checked':'')+'>'+esc(c.n)+'</label>'}).join('')+'</div>';
+  return h+'<div class="bar" style="margin-top:6px"><button class="btn" type="button" data-kx="'+i+'">'+esc(fxL('حذف','Delete'))+'</button></div></div>'}).join('')}
+function fxKdsInit(){if(!window.FXKDSD||!$('kds_on'))return;var k=fxKdsCfg();var go=function(q){save();fxKdsApply(q)};
+ $('kds_on').onchange=function(){k.on=this.checked;if(k.on&&!k.scr.length){k.scr.push({id:uid(),name:fxL('المطبخ','Kitchen'),disp:0,on:true});fxKdsPaint()}go()};
+ $('kds_add').onclick=function(){k.scr.push({id:uid(),name:fxL('شاشة ','Screen ')+(k.scr.length+1),disp:0,on:true});save();fxKdsPaint()};
+ $('kds_id').onclick=function(){FXKDSD.identify()};
+ [['kds_y','y'],['kds_r','r'],['kds_mx','max']].forEach(function(x){$(x[0]).onchange=function(){k[x[1]]=Math.max(1,parseInt(this.value,10)||1);save();fxKdsPush()}});
+ $('kds_o').onchange=function(){k.order=this.value;save();fxKdsPush()};
+ var l=$('kds_lst');l.onclick=function(e){var x=e.target.closest('[data-kx]');if(x){k.scr.splice(+x.getAttribute('data-kx'),1);fxKdsPaint();go(true)}};
+ l.onchange=function(e){var t=e.target,a=function(n){return t.getAttribute(n)};
+  if(t.hasAttribute('data-kc')){var s=k.scr[+a('data-kc')];s.cats=(s.cats||[]).filter(function(x){return x!==t.value});if(t.checked)s.cats.push(t.value);save();fxKdsPush();return}
+  if(t.hasAttribute('data-kn')){k.scr[+a('data-kn')].name=t.value;go(true);return}
+  if(t.hasAttribute('data-kd')){k.scr[+a('data-kd')].disp=+t.value;go()}};
+ fxKdsPaint();FXKDSD.displays().then(function(d){FXKDSDS=d||[];fxKdsPaint()})}
+setInterval(fxKdsPrune,15000);
+setTimeout(function(){try{if(window.FXKDSD){FXKDSD.onKey(fxKdsKey);fxKdsApply(true);fxKdsBtn()}}catch(e){}},3000);
 function goMg(sec){if(!U||U.role!=='admin'){toast('مش مسموحلك');return}VIEW='mg';MSEC=sec||MSEC;$('pos').classList.remove('on');$('mg').classList.add('on');
  $('sd').innerHTML='<div class="bk" id="bk">→ &nbsp;رجوع للبيع</div>'+SECS.filter(function(s){return (s[0]!=='rpr'||D.settings.repair!==false)&&(s[0]!=='xp'||D.settings.expiry)}).map(function(s){return'<button data-s="'+s[0]+'" class="'+(s[0]===MSEC?'on':'')+'"><i>'+s[1]+'</i>'+s[2]+'</button>'}).join('');
  $('sd').onclick=function(e){if(e.target.closest('#bk')){backPos();return}var b=e.target.closest('[data-s]');if(b)goMg(b.dataset.s)};
@@ -4251,7 +4324,7 @@ html body .scr .hd>.hn,html body .scr .hd>.un:empty,html body .scr .hd>.dl:empty
 html body .scr .hd>img.hl{height:32px!important;width:auto;flex:0 0 auto}
 html body .scr .hd>#fxv{border:1px solid #333}
 html body .scr .hd>#fxup[style*="display: none"]{display:none!important}
-#hdlock{background:#1c1c1c;border:1px solid #333;color:#fff;cursor:pointer;font-family:inherit}
+#hdkds{background:#d92a2a!important;color:#fff!important}#hdlock{background:#1c1c1c;border:1px solid #333;color:#fff;cursor:pointer;font-family:inherit}
 html.th-light #hdlock,html.th-sky #hdlock,html.th-lav #hdlock{background:#eef1f5;color:#1b2430;border-color:#cdd5df}
 .pad{width:18px;height:18px;overflow:visible}.pad .sk{transform-origin:17px 11px;transform:translateY(-3px) rotate(32deg);transition:transform .32s cubic-bezier(.5,1.6,.5,1)}
 .pad.shut .sk{transform:none}
